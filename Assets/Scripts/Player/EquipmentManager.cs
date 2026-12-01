@@ -1,7 +1,8 @@
+using System.Net;
 using UnityEngine;
 
 /// <summary>
-/// TODO: Check if item is allowed to enter slot, or if its interactable or dependant
+/// Handle equipping, unequipping and using of items
 /// </summary>
 public class EquipmentManager
 {
@@ -14,12 +15,15 @@ public class EquipmentManager
         switch (slot)
         {
             case EquipmentSlot.Head:
+                if (item.equipSlot != EquipmentSlot.Head) return;
                 CurrentHeadSlot = item;
                 break;
             case EquipmentSlot.RightHand:
+                if (item.equipSlot != EquipmentSlot.RightHand || item.equipSlot != EquipmentSlot.Hand) return;
                 CurrentRightHandSlot = item;
                 break;
             case EquipmentSlot.LeftHand:
+                if (item.equipSlot != EquipmentSlot.LeftHand || item.equipSlot != EquipmentSlot.Hand) return;
                 CurrentLeftHandSlot = item;
                 break;
         }
@@ -46,13 +50,73 @@ public class EquipmentManager
         switch (slot)
         {
             case EquipmentSlot.Head:
-                CurrentHeadSlot.functionality.Execute();
-                break;
+                if (!CurrentHeadSlot.isInteractable) return;
+
+                if (CurrentHeadSlot.isOtherItemDependant)
+                {
+                    if (CurrentHeadSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentHeadSlot.functionality.Execute();
+                    }
+                    else if (CurrentLeftHandSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentHeadSlot.functionality.Execute();
+                    }
+                    else if (CurrentRightHandSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentHeadSlot.functionality.Execute();
+                    }
+                }
+                else
+                {
+                    CurrentHeadSlot.functionality.Execute();
+                }
+                break; 
             case EquipmentSlot.LeftHand:
-                CurrentLeftHandSlot.functionality.Execute();
+                if (!CurrentLeftHandSlot.isInteractable) return;
+                
+                if (CurrentLeftHandSlot.isOtherItemDependant)
+                {
+                    if (CurrentHeadSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentLeftHandSlot.functionality.Execute();
+                    }
+                    else if (CurrentLeftHandSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentLeftHandSlot.functionality.Execute();
+                    }
+                    else if (CurrentRightHandSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentLeftHandSlot.functionality.Execute();
+                    }
+                }
+                else
+                {
+                    CurrentLeftHandSlot.functionality.Execute();
+                }
                 break;
             case EquipmentSlot.RightHand:
-                CurrentRightHandSlot.functionality.Execute();
+                if (!CurrentRightHandSlot.isInteractable) return;
+                
+                if (CurrentRightHandSlot.isOtherItemDependant)
+                {
+                    if (CurrentHeadSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentRightHandSlot.functionality.Execute();
+                    }
+                    else if (CurrentLeftHandSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentRightHandSlot.functionality.Execute();
+                    }
+                    else if (CurrentRightHandSlot == CurrentHeadSlot.dependantItem)
+                    {
+                        CurrentRightHandSlot.functionality.Execute();
+                    }
+                }
+                else
+                {
+                    CurrentRightHandSlot.functionality.Execute();
+                }
                 break;
         }
     }

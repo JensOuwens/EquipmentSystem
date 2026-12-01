@@ -9,6 +9,7 @@ public class Item : ScriptableObject
     public string itemName;
     public bool isInteractable;
     public bool isOtherItemDependant;
+    public Item dependantItem;
     public EquipmentSlot equipSlot;
     public ItemFunctionality functionality;
 }
