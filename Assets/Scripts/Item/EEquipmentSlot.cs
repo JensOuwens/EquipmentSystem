@@ -5,6 +5,8 @@ using UnityEngine;
 /// </summary>
     public enum EquipmentSlot
     {
+        LeftHand,
+        RightHand,
         Hand,
         Head
     }
