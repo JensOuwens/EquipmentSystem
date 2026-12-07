@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// TODO: Add behaviours
+/// </summary>
 public class InputManager : MonoBehaviour
 {
     [SerializeField] private InputActionAsset inputActionAsset;
@@ -10,9 +13,21 @@ public class InputManager : MonoBehaviour
      
      [SerializeField] private PlayerController playerController;
      [SerializeField] private CharacterController playerCharacterController;
+     [SerializeField] private EquipmentManager equipmentManager;
      
      private InputAction moveAction;
      private InputAction lookAction;
+     
+     private InputAction equipAction;
+     private InputAction unequipAction;
+     
+     private InputAction leftHandAction;
+     private InputAction rightHandAction;
+     private InputAction headAction;
+     
+     private InputAction useLeftAction;
+     private InputAction useRightAction;
+     
     
     void Start()
     {
@@ -29,5 +44,28 @@ public class InputManager : MonoBehaviour
             playerController.CameraMove(ctx.ReadValue<Vector2>());
         lookAction.canceled += ctx =>
             playerController.CameraMove(Vector2.zero);
+
+        useLeftAction = inputActionAsset.FindAction("UseLeft");
+        useLeftAction.performed += ctx =>
+            equipmentManager.UseItem(EquipmentSlot.LeftHand);
+
+        useRightAction = inputActionAsset.FindAction("UseRight");
+            useRightAction.performed += ctx =>
+                equipmentManager.UseItem(EquipmentSlot.RightHand);
+            
+        equipAction = inputActionAsset.FindAction("EquipItem");
+        
+        unequipAction = inputActionAsset.FindAction("UnequipItem");
+        
+        leftHandAction = inputActionAsset.FindAction("LefthandSlot");
+        
+        rightHandAction = inputActionAsset.FindAction("RightHandSlot");
+        
+        headAction = inputActionAsset.FindAction("HeadSlot");
+    }
+
+    private void SetCurrentItemTarget()
+    {
+        
     }
 }

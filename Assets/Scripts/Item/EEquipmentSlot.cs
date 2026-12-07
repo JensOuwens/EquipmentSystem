@@ -8,5 +8,6 @@ using UnityEngine;
         LeftHand,
         RightHand,
         Hand,
-        Head
+        Head,
+        All
     }

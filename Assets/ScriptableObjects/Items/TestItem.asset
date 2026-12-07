@@ -15,5 +15,6 @@ MonoBehaviour:
   itemName: Test
   isInteractable: 0
   isOtherItemDependant: 0
-  equipSlot: 0
+  dependantItem: {fileID: 0}
+  equipSlot: 2
   functionality: {fileID: 11400000, guid: e7ef7a72a59b59c4d83e3e426903f074, type: 2}

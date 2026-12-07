@@ -15,21 +15,21 @@ public class EquipmentManager
         switch (slot)
         {
             case EquipmentSlot.Head:
-                if (item.equipSlot != EquipmentSlot.Head) return;
+                if (item.equipSlot != EquipmentSlot.Head || item.equipSlot != EquipmentSlot.All) return;
                 CurrentHeadSlot = item;
                 break;
             case EquipmentSlot.RightHand:
-                if (item.equipSlot != EquipmentSlot.RightHand || item.equipSlot != EquipmentSlot.Hand) return;
+                if (item.equipSlot != EquipmentSlot.RightHand || item.equipSlot != EquipmentSlot.Hand || item.equipSlot != EquipmentSlot.All) return;
                 CurrentRightHandSlot = item;
                 break;
             case EquipmentSlot.LeftHand:
-                if (item.equipSlot != EquipmentSlot.LeftHand || item.equipSlot != EquipmentSlot.Hand) return;
+                if (item.equipSlot != EquipmentSlot.LeftHand || item.equipSlot != EquipmentSlot.Hand || item.equipSlot != EquipmentSlot.All) return;
                 CurrentLeftHandSlot = item;
                 break;
         }
     }
 
-    public void UnEquipItem(Item item)
+    public void UnequipItem(Item item)
     {
         if (CurrentHeadSlot == item)
         {
