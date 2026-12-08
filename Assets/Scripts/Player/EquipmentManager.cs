@@ -1,4 +1,5 @@
 using System.Net;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -7,30 +8,30 @@ using UnityEngine;
 [System.Serializable]
 public class EquipmentManager
 {
-    private Item CurrentLeftHandSlot;
-    private Item CurrentRightHandSlot;
-    private Item CurrentHeadSlot;
+    private EquippedItem CurrentLeftHandSlot;
+    private EquippedItem CurrentRightHandSlot;
+    private EquippedItem CurrentHeadSlot;
 
-    public void EquipItem(Item item, EquipmentSlot slot)
+    public void EquipItem(EquippedItem item, EquipmentSlot slot)
     {
         switch (slot)
         {
             case EquipmentSlot.Head:
-                if (item.equipSlot == EquipmentSlot.Head || item.equipSlot == EquipmentSlot.All)
+                if (item.itemData.equipSlot == EquipmentSlot.Head || item.itemData.equipSlot == EquipmentSlot.All)
                 {
                     CurrentHeadSlot = item;   
                 }
                 break;
             case EquipmentSlot.RightHand:
-                if (item.equipSlot == EquipmentSlot.RightHand || item.equipSlot == EquipmentSlot.Hand ||
-                    item.equipSlot == EquipmentSlot.All)
+                if (item.itemData.equipSlot == EquipmentSlot.RightHand || item.itemData.equipSlot == EquipmentSlot.Hand ||
+                    item.itemData.equipSlot == EquipmentSlot.All)
                 {
                     CurrentRightHandSlot = item;
                 }
                 break;
             case EquipmentSlot.LeftHand:
-                if (item.equipSlot == EquipmentSlot.LeftHand || item.equipSlot == EquipmentSlot.Hand ||
-                    item.equipSlot == EquipmentSlot.All)
+                if (item.itemData.equipSlot == EquipmentSlot.LeftHand || item.itemData.equipSlot == EquipmentSlot.Hand ||
+                    item.itemData.equipSlot == EquipmentSlot.All)
                 {
                     CurrentLeftHandSlot = item;
                 }
@@ -38,7 +39,7 @@ public class EquipmentManager
         }
     }
 
-    public void UnequipItem(Item item)
+    public void UnequipItem(EquippedItem item)
     {
         if (CurrentHeadSlot == item)
         {
@@ -56,91 +57,34 @@ public class EquipmentManager
     
     public void UseItem(EquipmentSlot slot)
     {
-        switch (slot)
+        EquippedItem equippedItem = slot switch
         {
-            case EquipmentSlot.Head:
-                if (!CurrentHeadSlot.isInteractable) return;
+            EquipmentSlot.LeftHand => CurrentLeftHandSlot,
+            EquipmentSlot.RightHand => CurrentRightHandSlot,
+            EquipmentSlot.Head => CurrentHeadSlot,
+            _ => null
+        };
 
-                if (CurrentHeadSlot.isOtherItemDependant)
-                {
-                    if (CurrentHeadSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentHeadSlot.functionality.Execute();
-                    }
-                    else if (CurrentLeftHandSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentHeadSlot.functionality.Execute();
-                    }
-                    else if (CurrentRightHandSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentHeadSlot.functionality.Execute();
-                    }
-                }
-                else
-                {
-                    CurrentHeadSlot.functionality.Execute();
-                }
-                break; 
-            case EquipmentSlot.LeftHand:
-                if (!CurrentLeftHandSlot.isInteractable) return;
-                
-                if (CurrentLeftHandSlot.isOtherItemDependant)
-                {
-                    if (CurrentHeadSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentLeftHandSlot.functionality.Execute();
-                    }
-                    else if (CurrentLeftHandSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentLeftHandSlot.functionality.Execute();
-                    }
-                    else if (CurrentRightHandSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentLeftHandSlot.functionality.Execute();
-                    }
-                }
-                else
-                {
-                    CurrentLeftHandSlot.functionality.Execute();
-                }
-                break;
-            case EquipmentSlot.RightHand:
-                if (!CurrentRightHandSlot.isInteractable) return;
-                
-                if (CurrentRightHandSlot.isOtherItemDependant)
-                {
-                    if (CurrentHeadSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentRightHandSlot.functionality.Execute();
-                    }
-                    else if (CurrentLeftHandSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentRightHandSlot.functionality.Execute();
-                    }
-                    else if (CurrentRightHandSlot == CurrentHeadSlot.dependantItem)
-                    {
-                        CurrentRightHandSlot.functionality.Execute();
-                    }
-                }
-                else
-                {
-                    CurrentRightHandSlot.functionality.Execute();
-                }
-                break;
-        }
+        if (equippedItem == null)
+            return;
+
+        if (!equippedItem.itemData.isInteractable)
+            return;
+
+        equippedItem.functionality.Execute();
     }
 
     public void SpecialAction()
     {
-        if (CurrentLeftHandSlot.HasSpecialUse)
+        if (CurrentLeftHandSlot.itemData.HasSpecialUse)
         {
             CurrentLeftHandSlot.functionality.SpecialExecute();
         }
-        else if (CurrentRightHandSlot.HasSpecialUse)
+        else if (CurrentRightHandSlot.itemData.HasSpecialUse)
         {
             CurrentRightHandSlot.functionality.SpecialExecute();
         }
-        else if (CurrentHeadSlot.HasSpecialUse)
+        else if (CurrentHeadSlot.itemData.HasSpecialUse)
         {
             CurrentHeadSlot.functionality.SpecialExecute();
         }

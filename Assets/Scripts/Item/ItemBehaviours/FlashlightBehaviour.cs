@@ -1,10 +1,25 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "ScriptableObjects/Behaviours/FlashlightBehaviour")]
 public class FlashlightBehaviour : ItemFunctionality
 {
+    private bool IsFlashlightOn = false;
+    private Light flashlightPoint;
+
+    private void Start()
+    {
+        
+    }
+    
     public override void Execute()
     {
-        throw new System.NotImplementedException();
+        if (IsFlashlightOn)
+        {
+
+        }
+        else
+        {
+            
+        }
     }
 }

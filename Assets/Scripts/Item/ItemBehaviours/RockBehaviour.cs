@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "ScriptableObjects/Behaviours/RockBehaviour")]
 public class RockBehaviour : ItemFunctionality
 {
 

@@ -12,5 +12,6 @@ public class Item : ScriptableObject
     public bool HasSpecialUse;
     public Item dependantItem;
     public EquipmentSlot equipSlot;
-    public ItemFunctionality functionality;
+    public GameObject ItemPrefab;
+    public Sprite ItemSprite;
 }

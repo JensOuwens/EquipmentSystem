@@ -71,7 +71,7 @@ public class InputManager : MonoBehaviour
         
         headAction = inputActionAsset.FindAction("HeadSlot");
         
-        equipmentManager.EquipItem(testitem, EquipmentSlot.LeftHand);
+        //equipmentManager.EquipItem(testitem, EquipmentSlot.LeftHand);
     }
 
     private void SetCurrentItemTarget()
