@@ -448,6 +448,7 @@ MonoBehaviour:
   inputActionAsset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playerController: {fileID: 568323167}
   playerCharacterController: {fileID: 1209182969}
+  testitem: {fileID: 11400000, guid: 9705ea000a53e194585823b79db245a3, type: 2}
 --- !u!4 &568323166
 Transform:
   m_ObjectHideFlags: 0

@@ -13,7 +13,7 @@ public class InputManager : MonoBehaviour
      
      [SerializeField] private PlayerController playerController;
      [SerializeField] private CharacterController playerCharacterController;
-     [SerializeField] private EquipmentManager equipmentManager;
+     private EquipmentManager equipmentManager;
      
      private InputAction moveAction;
      private InputAction lookAction;
@@ -27,10 +27,15 @@ public class InputManager : MonoBehaviour
      
      private InputAction useLeftAction;
      private InputAction useRightAction;
+     private InputAction SpecialUseAction;
+
+     [SerializeField] private Item testitem;
      
     
     void Start()
     {
+        equipmentManager = new EquipmentManager();
+        
         inputActionMap = inputActionAsset.FindActionMap("Player");
         
         moveAction =  inputActionMap.FindAction("Move");
@@ -53,6 +58,9 @@ public class InputManager : MonoBehaviour
             useRightAction.performed += ctx =>
                 equipmentManager.UseItem(EquipmentSlot.RightHand);
             
+        SpecialUseAction = inputActionAsset.FindAction("SpecialUse");
+        SpecialUseAction.performed += ctx =>
+            
         equipAction = inputActionAsset.FindAction("EquipItem");
         
         unequipAction = inputActionAsset.FindAction("UnequipItem");
@@ -62,6 +70,8 @@ public class InputManager : MonoBehaviour
         rightHandAction = inputActionAsset.FindAction("RightHandSlot");
         
         headAction = inputActionAsset.FindAction("HeadSlot");
+        
+        equipmentManager.EquipItem(testitem, EquipmentSlot.LeftHand);
     }
 
     private void SetCurrentItemTarget()

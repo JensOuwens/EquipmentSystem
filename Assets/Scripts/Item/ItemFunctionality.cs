@@ -6,4 +6,9 @@ using UnityEngine;
 public abstract class ItemFunctionality : ScriptableObject
 {
     public abstract void Execute();
+
+    public virtual void SpecialExecute()
+    {
+        
+    }
 }

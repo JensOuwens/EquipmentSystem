@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TestItem
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Test
-  isInteractable: 0
+  isInteractable: 1
   isOtherItemDependant: 0
   dependantItem: {fileID: 0}
   equipSlot: 2

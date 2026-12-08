@@ -4,6 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Handle equipping, unequipping and using of items
 /// </summary>
+[System.Serializable]
 public class EquipmentManager
 {
     private Item CurrentLeftHandSlot;
@@ -15,17 +16,25 @@ public class EquipmentManager
         switch (slot)
         {
             case EquipmentSlot.Head:
-                if (item.equipSlot != EquipmentSlot.Head || item.equipSlot != EquipmentSlot.All) return;
-                CurrentHeadSlot = item;
+                if (item.equipSlot == EquipmentSlot.Head || item.equipSlot == EquipmentSlot.All)
+                {
+                    CurrentHeadSlot = item;   
+                }
                 break;
             case EquipmentSlot.RightHand:
-                if (item.equipSlot != EquipmentSlot.RightHand || item.equipSlot != EquipmentSlot.Hand || item.equipSlot != EquipmentSlot.All) return;
-                CurrentRightHandSlot = item;
+                if (item.equipSlot == EquipmentSlot.RightHand || item.equipSlot == EquipmentSlot.Hand ||
+                    item.equipSlot == EquipmentSlot.All)
+                {
+                    CurrentRightHandSlot = item;
+                }
                 break;
             case EquipmentSlot.LeftHand:
-                if (item.equipSlot != EquipmentSlot.LeftHand || item.equipSlot != EquipmentSlot.Hand || item.equipSlot != EquipmentSlot.All) return;
-                CurrentLeftHandSlot = item;
-                break;
+                if (item.equipSlot == EquipmentSlot.LeftHand || item.equipSlot == EquipmentSlot.Hand ||
+                    item.equipSlot == EquipmentSlot.All)
+                {
+                    CurrentLeftHandSlot = item;
+                }
+                break;   
         }
     }
 
@@ -118,6 +127,22 @@ public class EquipmentManager
                     CurrentRightHandSlot.functionality.Execute();
                 }
                 break;
+        }
+    }
+
+    public void SpecialAction()
+    {
+        if (CurrentLeftHandSlot.HasSpecialUse)
+        {
+            CurrentLeftHandSlot.functionality.SpecialExecute();
+        }
+        else if (CurrentRightHandSlot.HasSpecialUse)
+        {
+            CurrentRightHandSlot.functionality.SpecialExecute();
+        }
+        else if (CurrentHeadSlot.HasSpecialUse)
+        {
+            CurrentHeadSlot.functionality.SpecialExecute();
         }
     }
 }

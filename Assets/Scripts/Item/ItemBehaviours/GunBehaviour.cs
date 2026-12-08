@@ -7,4 +7,9 @@ public class GunBehaviour : ItemFunctionality
     {
         throw new System.NotImplementedException();
     }
+    
+    public override void SpecialExecute()
+    {
+        
+    }
 }
