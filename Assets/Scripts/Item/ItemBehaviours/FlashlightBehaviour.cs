@@ -4,22 +4,11 @@ using UnityEngine;
 public class FlashlightBehaviour : ItemFunctionality
 {
     private bool IsFlashlightOn = false;
-    private Light flashlightPoint;
-
-    private void Start()
-    {
-        
-    }
+    [SerializeField] private Light flashlightPoint;
     
     public override void Execute()
     {
-        if (IsFlashlightOn)
-        {
-
-        }
-        else
-        {
-            
-        }
+        IsFlashlightOn = !IsFlashlightOn;
+        flashlightPoint.enabled = IsFlashlightOn;
     }
 }
