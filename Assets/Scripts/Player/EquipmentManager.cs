@@ -39,20 +39,20 @@ public class EquipmentManager
         }
     }
 
-    public void UnequipItem(EquippedItem item)
+    public void UnequipItem(EquipmentSlot slot)
     {
-        if (CurrentHeadSlot == item)
+        switch (slot)
         {
-            CurrentHeadSlot = null;
-        }
-        else if (CurrentLeftHandSlot == item)
-        {
-            CurrentLeftHandSlot = null;
-        }
-        else if (CurrentRightHandSlot == item)
-        {
-            CurrentRightHandSlot = null;
-        }
+            case EquipmentSlot.Head:
+                CurrentHeadSlot = null;
+                break;
+            case EquipmentSlot.RightHand:
+                CurrentRightHandSlot = null;
+                break;
+            case EquipmentSlot.LeftHand:
+                CurrentLeftHandSlot = null;
+                break;
+        }   
     }
     
     public void UseItem(EquipmentSlot slot)

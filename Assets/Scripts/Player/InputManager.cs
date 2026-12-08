@@ -29,7 +29,12 @@ public class InputManager : MonoBehaviour
      private InputAction useRightAction;
      private InputAction SpecialUseAction;
 
-     [SerializeField] private Item testitem;
+     [Header("Equipment Input")]
+     [SerializeField] private LayerMask equipmentLayerMask;
+     [SerializeField] private float equipRaycastDistance = 5f;
+
+     private bool isWaitingForEquipmentSlot;
+     private RaycastHit equipHit;
      
     
     void Start()
@@ -50,32 +55,91 @@ public class InputManager : MonoBehaviour
         lookAction.canceled += ctx =>
             playerController.CameraMove(Vector2.zero);
 
-        useLeftAction = inputActionAsset.FindAction("UseLeft");
+        useLeftAction = inputActionMap.FindAction("UseLeft");
         useLeftAction.performed += ctx =>
             equipmentManager.UseItem(EquipmentSlot.LeftHand);
 
-        useRightAction = inputActionAsset.FindAction("UseRight");
+        useRightAction = inputActionMap.FindAction("UseRight");
             useRightAction.performed += ctx =>
                 equipmentManager.UseItem(EquipmentSlot.RightHand);
             
-        SpecialUseAction = inputActionAsset.FindAction("SpecialUse");
-        SpecialUseAction.performed += ctx =>
+        //need to handle this still
+        SpecialUseAction = inputActionMap.FindAction("SpecialUse");
+        //SpecialUseAction.performed += ctx =>
             
-        equipAction = inputActionAsset.FindAction("EquipItem");
+        equipAction = inputActionMap.FindAction("EquipItem");
+        equipAction.performed += ctx => CheckIfEquippable();
+            
+        //need unequip logic still
+        unequipAction = inputActionMap.FindAction("UnequipItem");
         
-        unequipAction = inputActionAsset.FindAction("UnequipItem");
+        //need to check if right slot still
+        leftHandAction = inputActionMap.FindAction("LefthandSlot");
+        leftHandAction.performed += ctx =>
+        {
+            if (!isWaitingForEquipmentSlot) return;
+
+            isWaitingForEquipmentSlot = false;
+            
+            equipmentManager.UnequipItem(EquipmentSlot.LeftHand);
+            equipmentManager.EquipItem(equipHit.collider.gameObject.GetComponent<PickUpableItem>().PickUp(), EquipmentSlot.LeftHand);
+        };
+
         
-        leftHandAction = inputActionAsset.FindAction("LefthandSlot");
+        rightHandAction = inputActionMap.FindAction("RightHandSlot");
+        rightHandAction.performed += ctx =>
+        {
+            if (!isWaitingForEquipmentSlot) return;
+
+            isWaitingForEquipmentSlot = false;
+
+            equipmentManager.UnequipItem(EquipmentSlot.RightHand);
+            equipmentManager.EquipItem(equipHit.collider.gameObject.GetComponent<PickUpableItem>().PickUp(), EquipmentSlot.RightHand);
+        };
         
-        rightHandAction = inputActionAsset.FindAction("RightHandSlot");
+        headAction = inputActionMap.FindAction("HeadSlot");
+
+        headAction.performed += ctx =>
+        {
+            if (!isWaitingForEquipmentSlot) return;
+
+            isWaitingForEquipmentSlot = false;
+
+            equipmentManager.UnequipItem(EquipmentSlot.Head);
+            equipmentManager.EquipItem(equipHit.collider.gameObject.GetComponent<PickUpableItem>().PickUp(), EquipmentSlot.Head);
+        };
         
-        headAction = inputActionAsset.FindAction("HeadSlot");
-        
-        //equipmentManager.EquipItem(testitem, EquipmentSlot.LeftHand);
+        inputActionMap.Enable();
     }
 
-    private void SetCurrentItemTarget()
+    private void CheckIfEquippable()
     {
         
+        if (isWaitingForEquipmentSlot)
+        {
+            isWaitingForEquipmentSlot = false;
+            return;
+        }
+        
+        
+        Ray ray = Camera.main.ScreenPointToRay(
+            new Vector3(Screen.width / 2f, Screen.height / 2f)
+        );
+
+        if (Physics.Raycast(ray, out equipHit, equipRaycastDistance))
+        {
+            if ((equipmentLayerMask.value & (1 << equipHit.collider.gameObject.layer)) != 0)
+            {
+                isWaitingForEquipmentSlot = true;
+            }
+            else
+            {
+                isWaitingForEquipmentSlot = false;
+            }
+        }
+        else
+        {
+            isWaitingForEquipmentSlot = false;
+        }
     }
 }
