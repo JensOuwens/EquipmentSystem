@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5301233124114505332}
   - component: {fileID: 5609816551924370911}
   - component: {fileID: 6287824414791360735}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: magazine empty
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 7324203165696110473}
   - component: {fileID: 1943569552236798274}
   - component: {fileID: 1652261489555706273}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: barrel inside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 712684908519429840}
   - component: {fileID: 6347488672668414545}
   - component: {fileID: 2917189536633700388}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -281,7 +281,7 @@ GameObject:
   - component: {fileID: 1856358869288467313}
   - component: {fileID: 2728711383484793127}
   - component: {fileID: 4795017077763811251}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: slide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -371,7 +371,7 @@ GameObject:
   - component: {fileID: 4655707833021136816}
   - component: {fileID: 4383724448637419317}
   - component: {fileID: 6424786554846207550}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: grip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -461,7 +461,7 @@ GameObject:
   - component: {fileID: 7507223674731925537}
   - component: {fileID: 6054769491708208948}
   - component: {fileID: 9132649804104035058}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -551,7 +551,7 @@ GameObject:
   - component: {fileID: 5782803221601100156}
   - component: {fileID: 509093972511776834}
   - component: {fileID: 1867176047854110649}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: insides
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -639,7 +639,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6128041308951387695}
-  m_Layer: 0
+  - component: {fileID: 3318824830851707952}
+  - component: {fileID: 1495933556230662407}
+  - component: {fileID: 4709857682191878829}
+  - component: {fileID: 5242348707172391924}
+  m_Layer: 3
   m_Name: gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -655,7 +659,7 @@ Transform:
   m_GameObject: {fileID: 8332538787076134675}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 3.5318449, y: 3.7051623, z: -5.375036}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -668,3 +672,77 @@ Transform:
   - {fileID: 7507223674731925537}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &3318824830851707952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8332538787076134675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04b998ff1f796eb409c25f4f337a78c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpableItem
+  functionality: {fileID: 4709857682191878829}
+  thisItem: {fileID: 11400000, guid: 0daaf9825ceca9b4cb1075313083753d, type: 2}
+--- !u!65 &1495933556230662407
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8332538787076134675}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4709857682191878829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8332538787076134675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a47ceae09c655e42bf90c5b21f129d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunBehaviour
+--- !u!54 &5242348707172391924
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8332538787076134675}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

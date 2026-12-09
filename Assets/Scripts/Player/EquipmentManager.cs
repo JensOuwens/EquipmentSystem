@@ -1,4 +1,5 @@
 using System.Net;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -29,8 +30,7 @@ public class EquipmentManager
             return;
 
         GameObject obj = item.prefab;
-
-        // Disable physics while equipped
+        
         Rigidbody rb = obj.GetComponent<Rigidbody>();
 
         if (rb != null)
@@ -43,13 +43,20 @@ public class EquipmentManager
 
         if (col != null)
             col.enabled = false;
-
-        // Parent to hand point
+        
         obj.transform.SetParent(handPoint.transform);
-
-        // Reset local transform
+        
         obj.transform.localPosition = Vector3.zero;
-        obj.transform.localRotation = Quaternion.identity;
+
+        //im too lazy to actually fix the models
+        if (obj.transform.name == "Flashlight")
+        {
+            obj.transform.localRotation = Quaternion.identity;
+        }
+        else
+        {
+            obj.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+        }
     }
 
     private void DropItem(EquippedItem item)
@@ -58,11 +65,9 @@ public class EquipmentManager
             return;
 
         GameObject obj = item.prefab;
-
-        // Detach from player
+        
         obj.transform.SetParent(null);
-
-        // Restore physics
+        
         Rigidbody rb = obj.GetComponent<Rigidbody>();
 
         if (rb != null)

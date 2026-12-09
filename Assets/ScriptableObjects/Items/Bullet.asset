@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5bf561ae0153ae24d9fd5361e954d37f, type: 3}
-  m_Name: TestItem
+  m_Name: Bullet
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Test
+  itemName: Bullet
   isInteractable: 1
-  isOtherItemDependant: 0
-  dependantItem: {fileID: 0}
+  isOtherItemDependant: 1
+  HasSpecialUse: 0
+  dependantItem: {fileID: 11400000, guid: c435da77ef8c93242aba5d564ba0610a, type: 2}
   equipSlot: 2
-  functionality: {fileID: 11400000, guid: e7ef7a72a59b59c4d83e3e426903f074, type: 2}
+  ItemPrefab: {fileID: 897466871246620728, guid: 0333eea333a55a647a85b6e067fe848a, type: 3}
+  ItemSprite: {fileID: 0}
