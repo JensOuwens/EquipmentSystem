@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Net;
 using Unity.Mathematics;
 using Unity.VisualScripting;
@@ -97,6 +98,7 @@ public class EquipmentManager
                         DropItem(CurrentHeadSlot);
 
                     CurrentHeadSlot = item;
+                    item.functionality.SetEquipmentManager(this);
                     AttachItem(item, HatPoint);
                 }
                 break;
@@ -110,6 +112,7 @@ public class EquipmentManager
                         DropItem(CurrentRightHandSlot);
 
                     CurrentRightHandSlot = item;
+                    item.functionality.SetEquipmentManager(this);
                     AttachItem(item, HandPointRight);
                 }
                 break;
@@ -123,6 +126,7 @@ public class EquipmentManager
                         DropItem(CurrentLeftHandSlot);
 
                     CurrentLeftHandSlot = item;
+                    item.functionality.SetEquipmentManager(this);
                     AttachItem(item, HandPointLeft);
                 }
                 break;
@@ -166,7 +170,7 @@ public class EquipmentManager
         if (!equippedItem.itemData.isInteractable)
             return;
 
-        equippedItem.functionality.Execute();
+        equippedItem.functionality.Execute(slot);
     }
 
 
@@ -175,18 +179,38 @@ public class EquipmentManager
         if (CurrentLeftHandSlot != null &&
             CurrentLeftHandSlot.itemData.HasSpecialUse)
         {
-            CurrentLeftHandSlot.functionality.SpecialExecute();
+            CurrentLeftHandSlot.functionality.SpecialExecute(EquipmentSlot.LeftHand);
         }
         else if (CurrentRightHandSlot != null &&
                  CurrentRightHandSlot.itemData.HasSpecialUse)
         {
-            CurrentRightHandSlot.functionality.SpecialExecute();
+            CurrentRightHandSlot.functionality.SpecialExecute(EquipmentSlot.RightHand);
         }
         else if (CurrentHeadSlot != null &&
                  CurrentHeadSlot.itemData.HasSpecialUse)
         {
-            CurrentHeadSlot.functionality.SpecialExecute();
+            CurrentHeadSlot.functionality.SpecialExecute(EquipmentSlot.Head);
         }
     }
-
+    
+    public EquippedItem GetEquippedItem(EquipmentSlot slot)
+    {
+        return slot switch
+        {
+            EquipmentSlot.LeftHand => CurrentLeftHandSlot,
+            EquipmentSlot.RightHand => CurrentRightHandSlot,
+            EquipmentSlot.Head => CurrentHeadSlot,
+            _ => null
+        };
+    }
+    
+    public EquippedItem GetOtherHandItem(EquipmentSlot currentHand)
+    {
+        return currentHand switch
+        {
+            EquipmentSlot.LeftHand => CurrentRightHandSlot,
+            EquipmentSlot.RightHand => CurrentLeftHandSlot,
+            _ => null
+        };
+    }
 }

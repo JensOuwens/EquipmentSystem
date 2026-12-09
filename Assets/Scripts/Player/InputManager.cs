@@ -10,7 +10,7 @@ public class InputManager : MonoBehaviour
     [Header("External References")]
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CharacterController playerCharacterController;
-    private EquipmentManager equipmentManager;
+    public EquipmentManager equipmentManager;
 
     private InputAction moveAction;
     private InputAction lookAction;

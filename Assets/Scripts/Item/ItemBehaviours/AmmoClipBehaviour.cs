@@ -2,8 +2,34 @@ using UnityEngine;
 
 public class AmmoClipBehaviour : ItemFunctionality
 {
-    public override void Execute()
+    private int AmmoCounter = 0;
+    private int MaxAmmo = 6;
+    
+    public override void Execute(EquipmentSlot currentSlot)
     {
-        throw new System.NotImplementedException();
+        EquippedItem magazine = equipmentManager.GetEquippedItem(currentSlot);
+
+        if (magazine == null) return;
+
+        EquippedItem gun = equipmentManager.GetOtherHandItem(currentSlot);
+
+        if (gun == null) return;
+        
+        if (gun.functionality.DependantExecute(AmmoCounter))
+        {
+            Destroy(equipmentManager.GetEquippedItem(currentSlot).prefab);
+            equipmentManager.UnequipItem(currentSlot);
+        }
+
+    }
+
+    public override bool DependantExecute(int value)
+    {
+        if (AmmoCounter >= MaxAmmo)
+        {
+            return false;
+        }
+        AmmoCounter++;
+        return true;
     }
 }
