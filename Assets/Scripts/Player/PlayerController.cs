@@ -50,6 +50,8 @@ public class PlayerController : MonoBehaviour
             transform.right * moveDirection.x +
             transform.forward * moveDirection.y;
 
+        movement = movement.normalized;
+
         playerCharacterController.Move(
             movement * (moveSpeed * Time.deltaTime)
         );

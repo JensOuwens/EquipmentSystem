@@ -10,6 +10,7 @@ public class GunBehaviour : ItemFunctionality
 
     [SerializeField] private float semiFireRate = 0.5f;
     [SerializeField] private float autoFireRate = 0.2f;
+    [SerializeField] private GameObject BulletHoleDecalPrefab;
     private float nextFireTime = 0f;
 
     public override void Execute(EquipmentSlot currentSlot)
@@ -49,9 +50,18 @@ public class GunBehaviour : ItemFunctionality
         }
 
         ammo--;
+        
+        if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit))
+        {
+            Quaternion decalRotation = Quaternion.LookRotation(-hit.normal);
+            Vector3 decalPosition = hit.point + hit.normal * 0.01f;
 
-        // shoot raycast
-        //handle decal if something hit in range
+            Instantiate(
+                BulletHoleDecalPrefab,
+                decalPosition,
+                decalRotation
+            );
+        }
         Debug.Log("Bang");
 
         SetFireRate();
