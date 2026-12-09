@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AmmoClipBehaviour : ItemFunctionality
 {
-    private int AmmoCounter = 0;
+    [SerializeField] private int AmmoCounter = 0;
     private int MaxAmmo = 6;
     
     public override void Execute(EquipmentSlot currentSlot)

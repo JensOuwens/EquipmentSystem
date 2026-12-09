@@ -172,6 +172,21 @@ public class EquipmentManager
 
         equippedItem.functionality.Execute(slot);
     }
+    
+    
+    public void StopUsingItem(EquipmentSlot slot)
+    {
+        EquippedItem equippedItem = GetEquippedItem(slot);
+
+        if (equippedItem == null)
+            return;
+
+        if (equippedItem.functionality is GunBehaviour gun)
+        {
+            gun.StopFiring();
+        }
+    }
+
 
 
     public void SpecialAction()

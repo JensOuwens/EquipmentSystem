@@ -2,30 +2,87 @@ using UnityEngine;
 
 public class GunBehaviour : ItemFunctionality
 {
-    private bool IsMagInGun = false;
-    private int ammo = 1;
+    private bool isMagInGun = false;
+    private int ammo = 0;
+    private bool isFullyAutomatic = false;
+
+    private bool isTriggerHeld = false;
+
+    [SerializeField] private float semiFireRate = 0.5f;
+    [SerializeField] private float autoFireRate = 0.2f;
+    private float nextFireTime = 0f;
+
     public override void Execute(EquipmentSlot currentSlot)
     {
-        //shoot a lil bit as long as ammo
+        if (isFullyAutomatic)
+        {
+            isTriggerHeld = true;
+            
+            HandleShot();
+        }
+        else
+        {
+            HandleShot();
+        }
     }
-    
+
+    private void Update()
+    {
+        if (isFullyAutomatic && isTriggerHeld)
+        {
+            HandleShot();
+        }
+    }
+
+    private void HandleShot()
+    {
+        if (Time.time < nextFireTime)
+            return;
+
+        if (ammo <= 0)
+        {
+            //play click noise
+            Debug.Log("Click");
+
+            SetFireRate();
+            return;
+        }
+
+        ammo--;
+
+        // shoot raycast
+        //handle decal if something hit in range
+        Debug.Log("Bang");
+
+        SetFireRate();
+    }
+
+    private void SetFireRate()
+    {
+        float currentFireRate = isFullyAutomatic
+            ? autoFireRate
+            : semiFireRate;
+
+        nextFireTime = Time.time + currentFireRate;
+    }
+
+    public void StopFiring()
+    {
+        isTriggerHeld = false;
+    }
+
     public override void SpecialExecute(EquipmentSlot currentSlot)
     {
-        //change firemode
+        isFullyAutomatic = !isFullyAutomatic;
+        isTriggerHeld = false;
     }
 
-     public override bool DependantExecute(int value) 
-     {
-         if (IsMagInGun)
-         {
-             return false;
-         }
+    public override bool DependantExecute(int value)
+    {
+        if (isMagInGun)
+            return false;
 
-         if (ammo > 0)
-         {
-             ammo = value + 1;
-         }
-         ammo = value;
-         return true;
+        ammo = value;
+        return true;
     }
 }

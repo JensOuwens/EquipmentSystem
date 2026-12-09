@@ -63,13 +63,24 @@ public class InputManager : MonoBehaviour
             playerController.CameraMove(Vector2.zero);
 
         // USE ITEMS
+
         useLeftAction = inputActionMap.FindAction("UseLeft");
-        useLeftAction.performed += ctx =>
+
+        useLeftAction.started += ctx =>
             equipmentManager.UseItem(EquipmentSlot.LeftHand);
 
+        useLeftAction.canceled += ctx =>
+            equipmentManager.StopUsingItem(EquipmentSlot.LeftHand);
+
+
         useRightAction = inputActionMap.FindAction("UseRight");
-        useRightAction.performed += ctx =>
+
+        useRightAction.started += ctx =>
             equipmentManager.UseItem(EquipmentSlot.RightHand);
+
+        useRightAction.canceled += ctx =>
+            equipmentManager.StopUsingItem(EquipmentSlot.RightHand);
+
 
         // SPECIAL ACTION
         SpecialUseAction = inputActionMap.FindAction("SpecialUse");
