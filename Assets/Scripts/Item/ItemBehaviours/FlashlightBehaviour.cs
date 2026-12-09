@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class FlashlightBehaviour : ItemFunctionality
 {
-    private bool IsFlashlightOn = false;
+    private bool IsFlashlightOn = true;
     [SerializeField] private Light flashlightPoint;
     
     public override void Execute()

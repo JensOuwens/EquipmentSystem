@@ -1,145 +1,161 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
-/// TODO: Add behaviours
-/// </summary>
 public class InputManager : MonoBehaviour
 {
     [SerializeField] private InputActionAsset inputActionAsset;
-     private InputActionMap inputActionMap;
-     
-     [Header("External References")]
-     
-     [SerializeField] private PlayerController playerController;
-     [SerializeField] private CharacterController playerCharacterController;
-     private EquipmentManager equipmentManager;
-     
-     private InputAction moveAction;
-     private InputAction lookAction;
-     
-     private InputAction equipAction;
-     private InputAction unequipAction;
-     
-     private InputAction leftHandAction;
-     private InputAction rightHandAction;
-     private InputAction headAction;
-     
-     private InputAction useLeftAction;
-     private InputAction useRightAction;
-     private InputAction SpecialUseAction;
+    private InputActionMap inputActionMap;
 
-     [Header("Equipment Input")]
-     [SerializeField] private LayerMask equipmentLayerMask;
-     [SerializeField] private float equipRaycastDistance = 5f;
+    [Header("External References")]
+    [SerializeField] private PlayerController playerController;
+    [SerializeField] private CharacterController playerCharacterController;
+    private EquipmentManager equipmentManager;
 
-     private bool isWaitingForEquipmentSlot;
-     private RaycastHit equipHit;
-     
-    
+    private InputAction moveAction;
+    private InputAction lookAction;
+
+    private InputAction equipAction;
+    private InputAction unequipAction;
+
+    private InputAction leftHandAction;
+    private InputAction rightHandAction;
+    private InputAction headAction;
+
+    private InputAction useLeftAction;
+    private InputAction useRightAction;
+    private InputAction SpecialUseAction;
+
+    [Header("Equipment Input")]
+    [SerializeField] private LayerMask equipmentLayerMask;
+    [SerializeField] private float equipRaycastDistance = 5f;
+
+    private bool isWaitingForEquipmentSlot;
+    private bool isWaitingForUnequipSlot;
+
+    private RaycastHit equipHit;
+
+    [Header("Equipment Points")]
+    [SerializeField] private GameObject equipPointLeft;
+    [SerializeField] private GameObject equipPointRight;
+    [SerializeField] private GameObject equipPointHead;
+
     void Start()
     {
-        equipmentManager = new EquipmentManager();
-        
+        equipmentManager = new EquipmentManager(
+            equipPointLeft,
+            equipPointRight,
+            equipPointHead
+        );
+
         inputActionMap = inputActionAsset.FindActionMap("Player");
-        
-        moveAction =  inputActionMap.FindAction("Move");
+
+        moveAction = inputActionMap.FindAction("Move");
         moveAction.performed += ctx =>
             playerController.Move(ctx.ReadValue<Vector2>());
         moveAction.canceled += ctx =>
             playerController.Move(Vector2.zero);
-        
+
         lookAction = inputActionMap.FindAction("Look");
-        lookAction.performed += ctx => 
+        lookAction.performed += ctx =>
             playerController.CameraMove(ctx.ReadValue<Vector2>());
         lookAction.canceled += ctx =>
             playerController.CameraMove(Vector2.zero);
 
+        // USE ITEMS
         useLeftAction = inputActionMap.FindAction("UseLeft");
         useLeftAction.performed += ctx =>
             equipmentManager.UseItem(EquipmentSlot.LeftHand);
 
         useRightAction = inputActionMap.FindAction("UseRight");
-            useRightAction.performed += ctx =>
-                equipmentManager.UseItem(EquipmentSlot.RightHand);
-            
-        //need to handle this still
+        useRightAction.performed += ctx =>
+            equipmentManager.UseItem(EquipmentSlot.RightHand);
+
+        // SPECIAL ACTION
         SpecialUseAction = inputActionMap.FindAction("SpecialUse");
-        //SpecialUseAction.performed += ctx =>
-            
+        SpecialUseAction.performed += ctx =>
+            equipmentManager.SpecialAction();
+
+        // EQUIP INPUT
         equipAction = inputActionMap.FindAction("EquipItem");
         equipAction.performed += ctx => CheckIfEquippable();
-            
-        //need unequip logic still
+
+        // UNEQUIP INPUT
         unequipAction = inputActionMap.FindAction("UnequipItem");
-        
-        //need to check if right slot still
+        unequipAction.performed += ctx => StartUnequip();
+
+        // SLOT INPUTS
         leftHandAction = inputActionMap.FindAction("LefthandSlot");
-        leftHandAction.performed += ctx =>
-        {
-            if (!isWaitingForEquipmentSlot) return;
+        leftHandAction.performed += ctx => HandleSlot(EquipmentSlot.LeftHand);
 
-            isWaitingForEquipmentSlot = false;
-            
-            equipmentManager.UnequipItem(EquipmentSlot.LeftHand);
-            equipmentManager.EquipItem(equipHit.collider.gameObject.GetComponent<PickUpableItem>().PickUp(), EquipmentSlot.LeftHand);
-        };
-
-        
         rightHandAction = inputActionMap.FindAction("RightHandSlot");
-        rightHandAction.performed += ctx =>
-        {
-            if (!isWaitingForEquipmentSlot) return;
+        rightHandAction.performed += ctx => HandleSlot(EquipmentSlot.RightHand);
 
-            isWaitingForEquipmentSlot = false;
-
-            equipmentManager.UnequipItem(EquipmentSlot.RightHand);
-            equipmentManager.EquipItem(equipHit.collider.gameObject.GetComponent<PickUpableItem>().PickUp(), EquipmentSlot.RightHand);
-        };
-        
         headAction = inputActionMap.FindAction("HeadSlot");
+        headAction.performed += ctx => HandleSlot(EquipmentSlot.Head);
 
-        headAction.performed += ctx =>
-        {
-            if (!isWaitingForEquipmentSlot) return;
-
-            isWaitingForEquipmentSlot = false;
-
-            equipmentManager.UnequipItem(EquipmentSlot.Head);
-            equipmentManager.EquipItem(equipHit.collider.gameObject.GetComponent<PickUpableItem>().PickUp(), EquipmentSlot.Head);
-        };
-        
         inputActionMap.Enable();
     }
 
     private void CheckIfEquippable()
     {
-        
-        if (isWaitingForEquipmentSlot)
+        if (isWaitingForEquipmentSlot || isWaitingForUnequipSlot)
         {
-            isWaitingForEquipmentSlot = false;
+            CancelSlotSelection();
             return;
         }
-        
-        
+
         Ray ray = Camera.main.ScreenPointToRay(
             new Vector3(Screen.width / 2f, Screen.height / 2f)
         );
 
-        if (Physics.Raycast(ray, out equipHit, equipRaycastDistance))
+        if (Physics.Raycast(ray, out equipHit, equipRaycastDistance, equipmentLayerMask))
         {
-            if ((equipmentLayerMask.value & (1 << equipHit.collider.gameObject.layer)) != 0)
-            {
+            PickUpableItem pickup =
+                equipHit.collider.GetComponentInParent<PickUpableItem>();
+
+            if (pickup != null)
                 isWaitingForEquipmentSlot = true;
-            }
-            else
-            {
-                isWaitingForEquipmentSlot = false;
-            }
         }
-        else
+    }
+
+    private void StartUnequip()
+    {
+        if (isWaitingForEquipmentSlot || isWaitingForUnequipSlot)
+        {
+            CancelSlotSelection();
+            return;
+        }
+
+        isWaitingForUnequipSlot = true;
+    }
+
+    private void HandleSlot(EquipmentSlot slot)
+    {
+        if (isWaitingForEquipmentSlot)
         {
             isWaitingForEquipmentSlot = false;
+
+            PickUpableItem pickup =
+                equipHit.collider.GetComponentInParent<PickUpableItem>();
+
+            if (pickup == null)
+                return;
+
+            equipmentManager.EquipItem(pickup.PickUp(), slot);
+            return;
         }
+        
+        if (isWaitingForUnequipSlot)
+        {
+            isWaitingForUnequipSlot = false;
+            equipmentManager.UnequipItem(slot);
+        }
+    }
+
+    private void CancelSlotSelection()
+    {
+        isWaitingForEquipmentSlot = false;
+        isWaitingForUnequipSlot = false;
     }
 }
