@@ -26,6 +26,8 @@ public class InputManager : MonoBehaviour
     private InputAction useRightAction;
     private InputAction SpecialUseAction;
 
+    private InputAction quitAction;
+
     [Header("Equipment Input")]
     [SerializeField] private LayerMask equipmentLayerMask;
     [SerializeField] private float equipRaycastDistance = 5f;
@@ -111,6 +113,9 @@ public class InputManager : MonoBehaviour
 
         headAction = inputActionMap.FindAction("HeadSlot");
         headAction.performed += ctx => HandleSlot(EquipmentSlot.Head);
+        
+        quitAction = inputActionMap.FindAction("Quit");
+        quitAction.performed += ctx => Quit();
 
         inputActionMap.Enable();
     }
@@ -181,5 +186,10 @@ public class InputManager : MonoBehaviour
     {
         isWaitingForEquipmentSlot = false;
         isWaitingForUnequipSlot = false;
+    }
+
+    private void Quit()
+    {
+        Application.Quit();
     }
 }
