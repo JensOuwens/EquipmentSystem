@@ -3,6 +3,7 @@ using UnityEngine;
 public class AmmoClipBehaviour : ItemFunctionality
 {
     [SerializeField] private int AmmoCounter = 0;
+    [SerializeField] private AudioSource  audioSource;
     private int MaxAmmo = 6;
     
     public override void Execute(EquipmentSlot currentSlot)
@@ -29,6 +30,7 @@ public class AmmoClipBehaviour : ItemFunctionality
         {
             return false;
         }
+        audioSource.Play();
         AmmoCounter++;
         return true;
     }

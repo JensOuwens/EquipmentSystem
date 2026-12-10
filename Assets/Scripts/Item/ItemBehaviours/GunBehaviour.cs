@@ -12,6 +12,11 @@ public class GunBehaviour : ItemFunctionality
     [SerializeField] private float autoFireRate = 0.2f;
     [SerializeField] private GameObject BulletHoleDecalPrefab;
     private float nextFireTime = 0f;
+    
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip dryFire;
+    [SerializeField] private AudioClip shot;
+    [SerializeField] private AudioClip magInsert;
 
     public override void Execute(EquipmentSlot currentSlot)
     {
@@ -43,7 +48,8 @@ public class GunBehaviour : ItemFunctionality
         if (ammo <= 0)
         {
             //play click noise
-            Debug.Log("Click");
+            audioSource.clip = dryFire;
+            audioSource.Play();
 
             SetFireRate();
             return;
@@ -62,7 +68,9 @@ public class GunBehaviour : ItemFunctionality
                 decalRotation
             );
         }
-        Debug.Log("Bang");
+        
+        audioSource.clip = shot;
+        audioSource.Play();
 
         SetFireRate();
     }
@@ -92,6 +100,8 @@ public class GunBehaviour : ItemFunctionality
         if (isMagInGun)
             return false;
 
+        audioSource.clip = magInsert;
+        audioSource.Play();
         ammo = value;
         return true;
     }

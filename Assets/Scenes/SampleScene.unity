@@ -1671,7 +1671,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2904190703329524933, guid: 56e8f58d089fed24eb2e2f1b4f262d5e, type: 3}
       propertyPath: AmmoCounter
-      value: 6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8121239280954058317, guid: 56e8f58d089fed24eb2e2f1b4f262d5e, type: 3}
       propertyPath: m_Name
@@ -1930,7 +1930,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2904190703329524933, guid: 56e8f58d089fed24eb2e2f1b4f262d5e, type: 3}
       propertyPath: AmmoCounter
-      value: 6
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3428296579328075424, guid: 56e8f58d089fed24eb2e2f1b4f262d5e, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8121239280954058317, guid: 56e8f58d089fed24eb2e2f1b4f262d5e, type: 3}
       propertyPath: m_Name

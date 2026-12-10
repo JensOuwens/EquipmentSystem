@@ -84,6 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0914cfc5676d18b4980884e9911270dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletBehaviour
+  audioSource: {fileID: 0}
 --- !u!54 &3186835419634571488
 Rigidbody:
   m_ObjectHideFlags: 0
