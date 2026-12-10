@@ -8,7 +8,6 @@ public class LightScriptButtonExample : MonoBehaviour
     
     public void RandomizeLights()
     {
-        Debug.Log("Randomizing lights");
         int max = colors.Count;
         
         light.color = colors[Random.Range(0, max)];

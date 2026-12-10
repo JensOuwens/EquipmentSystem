@@ -107,6 +107,7 @@ MonoBehaviour:
   doorLayerMask:
     serializedVersion: 2
     m_Bits: 64
+  audioSource: {fileID: 0}
 --- !u!64 &5146760590290279769
 MeshCollider:
   m_ObjectHideFlags: 0

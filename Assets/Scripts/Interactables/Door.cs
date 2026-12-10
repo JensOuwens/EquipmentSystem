@@ -4,11 +4,17 @@ using UnityEngine;
 public class Door : Interactable
 {
     [SerializeField] private bool isLocked = true;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip doorOpen;
+    [SerializeField] private AudioClip doorUnlock;
     private bool isOpen = false;
 
     public override void Execute()
     {
         if (isLocked) return;
+        
+        audioSource.clip = doorOpen;
+        audioSource.Play();
 
         if (isOpen)
         {
@@ -27,5 +33,11 @@ public class Door : Interactable
         if (!isLocked) return false;
         isLocked = !isLocked;
         return true;
+    }
+    
+    public void PlayKeyNoise()
+    {
+        audioSource.clip = doorUnlock;
+        audioSource.Play();
     }
 }
