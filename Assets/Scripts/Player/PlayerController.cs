@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -17,7 +15,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveDirection;
     private Vector2 lookDirection;
 
-    private float xRotation = 0f;
+    private float xRotation;
 
     private void Awake()
     {
@@ -25,35 +23,26 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    //update movement direction
     public void Move(Vector2 direction)
     {
-        moveDirection = direction;
+        moveDirection = Vector2.ClampMagnitude(direction, 1f);
     }
 
-    //update camera direction
     public void CameraMove(Vector2 direction)
     {
-        lookDirection = direction;
+        lookDirection += direction;
     }
 
     private void Update()
     {
-        MovePlayer();
         RotateCamera();
+        MovePlayer();
     }
 
-    //grab input direction and move player depending on look direction
     private void MovePlayer()
     {
-        Vector3 forward = playerCamera.forward;
-        Vector3 right = playerCamera.right;
-
-        forward.y = 0f;
-        right.y = 0f;
-
-        forward.Normalize();
-        right.Normalize();
+        Vector3 forward = transform.forward;
+        Vector3 right = transform.right;
 
         Vector3 movement =
             forward * moveDirection.y +
@@ -62,21 +51,23 @@ public class PlayerController : MonoBehaviour
         movement = Vector3.ClampMagnitude(movement, 1f);
 
         playerCharacterController.Move(
-            movement * (moveSpeed * Time.deltaTime)
+            movement * moveSpeed * Time.deltaTime
         );
     }
 
-    //takes input direction and moves the camera according to it
     private void RotateCamera()
     {
         float mouseX = lookDirection.x * mouseSensitivity;
         float mouseY = lookDirection.y * mouseSensitivity;
+        
+        lookDirection = Vector2.zero;
         
         transform.Rotate(Vector3.up * mouseX);
         
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
-        playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        playerCamera.localRotation =
+            Quaternion.Euler(xRotation, 0f, 0f);
     }
 }

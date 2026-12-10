@@ -54,8 +54,11 @@ public class GunBehaviour : ItemFunctionality
             SetFireRate();
             return;
         }
-
+        
         ammo--;
+        
+        audioSource.clip = shot;
+        audioSource.Play();
         
         if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit))
         {
@@ -68,9 +71,6 @@ public class GunBehaviour : ItemFunctionality
                 decalRotation
             );
         }
-        
-        audioSource.clip = shot;
-        audioSource.Play();
 
         SetFireRate();
     }

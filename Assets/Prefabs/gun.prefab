@@ -721,7 +721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunBehaviour
   semiFireRate: 0.5
-  autoFireRate: 0.1
+  autoFireRate: 0.2
   BulletHoleDecalPrefab: {fileID: 5741457248903029025, guid: 21f948c3d8b2b174fbc1170d97f9028c, type: 3}
   audioSource: {fileID: 5503089971616492880}
   dryFire: {fileID: 8300000, guid: f95efaf4b3dddfe49948a201d333dc04, type: 3}
