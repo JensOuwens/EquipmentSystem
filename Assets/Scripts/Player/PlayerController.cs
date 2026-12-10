@@ -46,11 +46,20 @@ public class PlayerController : MonoBehaviour
     //grab input direction and move player depending on look direction
     private void MovePlayer()
     {
-        Vector3 movement =
-            transform.right * moveDirection.x +
-            transform.forward * moveDirection.y;
+        Vector3 forward = playerCamera.forward;
+        Vector3 right = playerCamera.right;
 
-        movement = movement.normalized;
+        forward.y = 0f;
+        right.y = 0f;
+
+        forward.Normalize();
+        right.Normalize();
+
+        Vector3 movement =
+            forward * moveDirection.y +
+            right * moveDirection.x;
+
+        movement = Vector3.ClampMagnitude(movement, 1f);
 
         playerCharacterController.Move(
             movement * (moveSpeed * Time.deltaTime)
