@@ -1,12 +1,12 @@
 using System;
 using UnityEngine;
 
-public class Door : MonoBehaviour
+public class Door : Interactable
 {
     [SerializeField] private bool isLocked = true;
     private bool isOpen = false;
 
-    public void OpenDoor()
+    public override void Execute()
     {
         if (isLocked) return;
 

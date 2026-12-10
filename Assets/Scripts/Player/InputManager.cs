@@ -40,7 +40,7 @@ public class InputManager : MonoBehaviour
     [SerializeField] private GameObject equipPointRight;
     [SerializeField] private GameObject equipPointHead;
 
-    [SerializeField] private LayerMask DoorLayermask;
+    [SerializeField] private LayerMask InteractableLayermask;
 
     void Start()
     {
@@ -130,11 +130,11 @@ public class InputManager : MonoBehaviour
             if (pickup != null)
                 isWaitingForEquipmentSlot = true;
         }
-        else if (Physics.Raycast(ray, out RaycastHit hit, equipRaycastDistance, DoorLayermask))
+        else if (Physics.Raycast(ray, out RaycastHit hit, equipRaycastDistance, InteractableLayermask))
         {
             if (equipmentManager.GetEquippedItem(EquipmentSlot.LeftHand) != null &&  equipmentManager.GetEquippedItem(EquipmentSlot.RightHand) != null) return;
             
-            hit.transform.gameObject.GetComponent<Door>().OpenDoor();
+            hit.transform.gameObject.GetComponent<Interactable>().Execute();
         }
     }
 
